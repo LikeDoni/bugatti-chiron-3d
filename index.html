@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Bugatti Chiron — 3D Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@200;300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Fixiertes 3D-Canvas (Hintergrund über die ganze Seite) -->
+    <canvas id="scene"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Scroll-Fortschrittsbalken -->
+    <div id="progress" class="progress" aria-hidden="true"></div>
+
+    <!-- Lade-Overlay -->
+    <div id="loader" class="loader">
+      <div class="loader__inner">
+        <div class="loader__mark">BUGATTI</div>
+        <div class="loader__bar"><span id="loader-fill" class="loader__fill"></span></div>
+        <div id="loader-pct" class="loader__pct">0&thinsp;%</div>
+        <div class="loader__hint">Lade 3D-Modell …</div>
+      </div>
+    </div>
+
+    <!-- Fixe Kopfzeile -->
+    <header class="topbar">
+      <div class="brand">BUGATTI</div>
+      <nav class="topbar__nav">
+        <a href="#design">Design</a>
+        <a href="#power">Power</a>
+        <a href="#performance">Daten</a>
+        <a href="#finale">Molsheim</a>
+      </nav>
+    </header>
+
+    <!-- Sektions-Navigationspunkte -->
+    <nav class="dots" id="dots" aria-label="Abschnitte"></nav>
+
+    <!-- =================== SCROLL-INHALT =================== -->
+    <main class="content">
+      <!-- 1 · HERO -->
+      <section class="section section--hero" id="hero" data-dot="Start">
+        <div class="hero">
+          <div class="hero__eyebrow reveal from-up">MOLSHEIM · 1909</div>
+          <h1 class="hero__title">
+            <span class="hero__title-line reveal from-up" data-delay="80">BUGATTI</span>
+            <span class="hero__title-line hero__title-line--accent reveal from-up" data-delay="180">CHIRON</span>
+          </h1>
+          <p class="hero__claim reveal from-up" data-delay="320">
+            Die Kunst der Geschwindigkeit — neu definiert.
+          </p>
+        </div>
+        <div class="scrollcue reveal from-up" data-delay="600">
+          <span>Scrollen</span>
+          <div class="scrollcue__line"></div>
+        </div>
+      </section>
+
+      <!-- 2 · DESIGN -->
+      <section class="section section--left" id="design" data-dot="Design">
+        <div class="panel panel--left">
+          <div class="panel__index reveal from-left">01</div>
+          <h2 class="panel__title reveal from-left" data-delay="80">Skulptur<br />in Bewegung</h2>
+          <p class="panel__text reveal from-left" data-delay="200">
+            Jede Linie folgt der Aerodynamik. Die ikonische C-Linie, der
+            Hufeisen-Grill und die fließende Silhouette machen den Chiron zu
+            einem Kunstwerk, das für 420 km/h geformt wurde.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3 · POWER -->
+      <section class="section section--right" id="power" data-dot="Power">
+        <div class="panel panel--right">
+          <div class="panel__index reveal from-right">02</div>
+          <div class="bignum reveal from-right" data-delay="80">
+            1.500<span class="bignum__unit">PS</span>
+          </div>
+          <h2 class="panel__title reveal from-right" data-delay="160">Quad-Turbo W16</h2>
+          <p class="panel__text reveal from-right" data-delay="260">
+            Acht Liter Hubraum, sechzehn Zylinder, vier Turbolader. Ein
+            Triebwerk, das Ingenieurskunst und rohe Kraft zu einer Symphonie
+            aus Beschleunigung verschmelzen lässt.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4 · DETAIL -->
+      <section class="section section--left" id="detail" data-dot="Detail">
+        <div class="panel panel--left">
+          <div class="panel__index reveal from-left">03</div>
+          <h2 class="panel__title reveal from-left" data-delay="80">Jedes Detail<br />ein Versprechen</h2>
+          <ul class="featurelist">
+            <li class="reveal from-left" data-delay="160">Handgefertigtes Leder &amp; Sichtcarbon</li>
+            <li class="reveal from-left" data-delay="240">Geschmiedete Aluminium-Felgen</li>
+            <li class="reveal from-left" data-delay="320">Titan-Abgasanlage mit sechs Endrohren</li>
+            <li class="reveal from-left" data-delay="400">Beleuchtete Bugatti-Linie im Heck</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5 · PERFORMANCE -->
+      <section class="section section--center" id="performance" data-dot="Daten">
+        <div class="panel panel--center">
+          <div class="panel__index reveal from-up">04</div>
+          <h2 class="panel__title panel__title--center reveal from-up" data-delay="80">Performance</h2>
+          <div class="stats" id="stats"></div>
+        </div>
+      </section>
+
+      <!-- 6 · FINALE -->
+      <section class="section section--center" id="finale" data-dot="Molsheim">
+        <div class="panel panel--center">
+          <div class="finale__brand reveal from-up">BUGATTI</div>
+          <h2 class="finale__title reveal from-up" data-delay="120">Chiron</h2>
+          <p class="panel__text panel__text--center reveal from-up" data-delay="240">
+            „Wenn etwas vergleichbar ist, ist es nicht mehr Bugatti.“ — Ettore Bugatti
+          </p>
+          <a class="cta reveal from-up" data-delay="360" href="#hero">Nach oben &uarr;</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hinweis-/Fehlermeldung -->
+    <div id="notice" class="notice" role="status"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

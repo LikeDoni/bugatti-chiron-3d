@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vite
+
+# interne Notizen / Hilfsskripte nicht veröffentlichen
+memory/
+
+# Große Original-Modelldatei NICHT einchecken (zu groß für GitHub).
+# Die web-optimierte Version public/chiron.glb wird hingegen committet.
+uploads_files_5377535_chiron.glb
+public/uploads_files_5377535_chiron.glb
